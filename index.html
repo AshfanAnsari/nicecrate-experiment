@@ -2641,7 +2641,7 @@
           st.textTop + ledgeDepth / 2,
           leftSpan,
           ledgeDepth,
-          { isStatic: true, friction: 0.2, restitution: 0.48 }
+          { isStatic: true, friction: 0.2, restitution: 0 }
         );
 
         // Raised rounded shoulder for the "solution" pill (natural prop for slight resting angle)
@@ -2656,7 +2656,7 @@
           {
             isStatic: true,
             friction: 0.34,
-            restitution: 0.42,
+            restitution: 0,
             chamfer: { radius: Math.min(st.capH * 0.46, st.capW * 0.3) }
           }
         );
@@ -2669,11 +2669,11 @@
           st.textTop + ledgeDepth / 2,
           rightSpan,
           ledgeDepth,
-          { isStatic: true, friction: 0.2, restitution: 0.48 }
+          { isStatic: true, friction: 0.2, restitution: 0 }
         );
         const wallH = 600;
-        const leftWall = Bodies.rectangle(minX - 20, st.textTop - wallH / 2 + 60, 40, wallH, { isStatic: true, restitution: 0.55 });
-        const rightWall = Bodies.rectangle(maxX + 20, st.textTop - wallH / 2 + 60, 40, wallH, { isStatic: true, restitution: 0.55 });
+        const leftWall = Bodies.rectangle(minX - 20, st.textTop - wallH / 2 + 60, 40, wallH, { isStatic: true, restitution: 0 });
+        const rightWall = Bodies.rectangle(maxX + 20, st.textTop - wallH / 2 + 60, 40, wallH, { isStatic: true, restitution: 0 });
 
         st.statics = [leftLedge, pillCollider, rightLedge, leftWall, rightWall];
         World.add(engine.world, st.statics);
@@ -2683,7 +2683,7 @@
         if (st.body) World.remove(engine.world, st.body);
         const b = Bodies.rectangle(x, y, st.w, st.h, {
           chamfer: { radius: st.r },
-          restitution: 0.22,
+          restitution: 0,
           friction: 0.55,
           sleepThreshold: 35,
           frictionStatic: 0.32,
